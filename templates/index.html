@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Face Matching System</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Face Matching & Crowd Analysis</h1>
+
+        <p>Upload a reference face and a crowd image or video.</p>
+
+        <form id="uploadForm">
+
+            <label for="reference">
+                Reference Face Image
+            </label>
+
+            <input
+                type="file"
+                id="reference"
+                name="reference"
+                accept="image/*"
+                required
+            >
+
+            <label for="crowdMedia">
+                Crowd Image or Video
+            </label>
+
+            <input
+                type="file"
+                id="crowdMedia"
+                name="crowd_media"
+                accept="image/*,video/*"
+                required
+            >
+
+            <button type="submit" id="analyzeButton">
+                Analyze
+            </button>
+
+        </form>
+
+        <p id="status"></p>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
