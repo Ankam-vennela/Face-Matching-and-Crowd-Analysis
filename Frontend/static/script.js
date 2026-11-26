@@ -1,7 +1,9 @@
+
+const API_BASE_URL = "https://YOUR-BACKEND-NAME.onrender.com";
+
 const uploadForm = document.getElementById("uploadForm");
-console.log("SCRIPT JS LOADED SUCCESSFULLY");
+
 uploadForm.addEventListener("submit", async function(event) {
-console.log("SUCCESSFULLY");
     event.preventDefault();
 
     const status = document.getElementById("status");
@@ -9,12 +11,11 @@ console.log("SUCCESSFULLY");
 
     const formData = new FormData(uploadForm);
 
-    status.textContent = "Processing images with InsightFace...";
+    status.textContent = "Processing with InsightFace...";
     button.disabled = true;
 
     try {
-
-        const response = await fetch("/analyze", {
+        const response = await fetch(`${API_BASE_URL}/analyze`, {
             method: "POST",
             body: formData
         });
@@ -32,16 +33,11 @@ console.log("SUCCESSFULLY");
             JSON.stringify(result)
         );
 
-        window.location.href = "/results";
+        window.location.href = "/result.html";
 
     } catch(error) {
-
         console.error(error);
-
         status.textContent = "Error: " + error.message;
-
         button.disabled = false;
-
     }
-
 });

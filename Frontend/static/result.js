@@ -1,3 +1,6 @@
+
+const API_BASE_URL = "https://YOUR-BACKEND-NAME.onrender.com";
+
 const loading = document.getElementById("loading");
 const resultDetails = document.getElementById("resultDetails");
 const mediaResult = document.getElementById("mediaResult");
@@ -14,8 +17,6 @@ if (!storedResult) {
 } else {
 
     const result = JSON.parse(storedResult);
-
-    console.log("Received analysis:", result);
 
     loading.textContent = "";
 
@@ -34,7 +35,8 @@ if (!storedResult) {
         if (result.media_type === "image") {
 
             const image = document.createElement("img");
-            image.src = result.result_image;
+
+            image.src = API_BASE_URL + result.result_image;
             image.className = "result-media";
             image.alt = "Processed crowd image";
 
@@ -43,7 +45,8 @@ if (!storedResult) {
         } else if (result.media_type === "video") {
 
             const video = document.createElement("video");
-            video.src = result.result_video;
+
+            video.src = API_BASE_URL + result.result_video;
             video.controls = true;
             video.className = "result-media";
 
