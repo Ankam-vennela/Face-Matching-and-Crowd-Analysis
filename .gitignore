@@ -1,10 +1,18 @@
-venv/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
 
+# Virtual environment
+venv/
+.env
+
+# Uploaded files and generated results
 uploads/
 output/
-images/
 
-.env
+# IDE
+.vscode/
+
+# OS
 .DS_Store
